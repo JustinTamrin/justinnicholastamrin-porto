@@ -2,6 +2,7 @@
   import type { ButtonColorVariant } from '$lib/components/colors';
 
   import bg from '$lib/components/graphics/hero-bg.svg';
+  import photo from '$lib/img/justin-hero.jpg';
 
   import Button from '$lib/components/buttons/Button.svelte';
   import Wrappper from '$lib/components/widgets/Wrappper.svelte';
@@ -21,17 +22,39 @@
     <div class="w-full flex pt-28 pb-16 md:pt-32 md:pb-20">
       <Wrappper>
         <div
-          class="w-full flex flex-col gap-14 lg:flex-row lg:items-center lg:justify-between my-auto"
+          class="w-full grid grid-cols-1 gap-y-10 lg:gap-y-0 lg:grid-cols-[5fr_3fr] lg:gap-x-8 my-auto"
         >
-          <!-- Left: intro, terminal, CTA -->
-          <div class="w-full lg:w-[60%] duration-500">
-            <!-- Hero text -->
+          <!-- Intro (col 1, row 1) -->
+          <div class="w-full lg:col-start-1 lg:row-start-1 duration-500">
             <h4 id="home" class="dark:text-white duration-500">Hello, my name is</h4>
-            <h1 class="mb-8 lg:text-5xl xl:text-6xl dark:text-white duration-500">
+            <h1 class="lg:mb-8 lg:text-5xl xl:text-6xl dark:text-white duration-500">
               Justin Nicholas
               <span class="block text-primary">Tamrin</span>
             </h1>
+          </div>
 
+          <!-- Photo card (mobile: after intro; desktop: col 2 spanning both rows) -->
+          <div
+            class="w-full max-w-xs sm:max-w-sm lg:max-w-md mx-auto lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center relative px-4 pt-6"
+          >
+            <div class="rotate-3 bg-slate-900 dark:bg-custom-4 duration-200">
+              <div
+                class="aspect-square -translate-x-3 -translate-y-3 border-4 border-slate-900 dark:border-custom-4 bg-custom-4 dark:bg-slate-800 overflow-hidden duration-200"
+              >
+                <img src={photo} alt="Justin Nicholas Tamrin" class="w-full h-full object-cover" />
+              </div>
+            </div>
+
+            <!-- Sticker -->
+            <div
+              class="absolute top-0 left-0 -rotate-6 bg-primary border-2 border-slate-900 px-5 py-2 shadow-[3px_3px_0_0_#0f172a]"
+            >
+              <h4>Open to work</h4>
+            </div>
+          </div>
+
+          <!-- Terminal + CTA (col 1, row 2) -->
+          <div class="w-full lg:col-start-1 lg:row-start-2 duration-500">
             <!-- Terminal -->
             <div class="mb-10 ml-2 sm:ml-0 bg-slate-900 dark:bg-primary duration-200">
               <div
@@ -78,24 +101,6 @@
               <a href="#contact">
                 <Button variant={secondaryButton} noDarkVariant={false}>Contact me</Button>
               </a>
-            </div>
-          </div>
-
-          <!-- Right: photo card (empty for now) -->
-          <div
-            class="w-full max-w-xs sm:max-w-sm lg:max-w-md mx-auto lg:mx-0 lg:w-[36%] relative px-4 pt-6"
-          >
-            <div class="rotate-3 bg-slate-900 dark:bg-custom-4 duration-200">
-              <div
-                class="aspect-square -translate-x-3 -translate-y-3 border-4 border-slate-900 dark:border-custom-4 bg-custom-4 dark:bg-slate-800 duration-200"
-              />
-            </div>
-
-            <!-- Sticker -->
-            <div
-              class="absolute top-0 left-0 -rotate-6 bg-primary border-2 border-slate-900 px-5 py-2 shadow-[3px_3px_0_0_#0f172a]"
-            >
-              <h4>Open to work</h4>
             </div>
           </div>
         </div>
