@@ -2,7 +2,7 @@
   import type { PageData } from './$types';
 
   import Navbar from '$lib/components/sections/Navbar.svelte';
-  import About from '$lib/components/sections/About.svelte';
+  import Projects from '$lib/components/sections/Projects.svelte';
   import Contact from '$lib/components/sections/Contact.svelte';
   import Footer from '$lib/components/sections/Footer.svelte';
   import Hero from '$lib/components/sections/Hero.svelte';
@@ -13,7 +13,7 @@
 <main>
   <Navbar />
   <Hero />
-  <About />
+  <Projects />
   <Tools />
   <Social />
   <Contact />
