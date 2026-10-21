@@ -41,18 +41,6 @@
           </div>
 
           <!-- Emblem logo -->
-          <div class="max-md:mx-auto w-max md:my-auto relative">
-            <div
-              class="w-52 h-52 mx-auto md:w-64 md:h-64 lg:w-72 lg:h-72 dark:text-white absolute -top-3 right-2 duration-[50ms]"
-            >
-              <img src={justinprofilepic} alt="Justin Profile Pic" class="rounded-lg shadow-lg" />
-            </div>
-
-            <!-- Back outline / shadow -->
-            <div
-              class="w-52 h-52 mx-auto md:w-64 md:h-64 lg:w-72 lg:h-72 text-secondary dark:text-transparent dark:stroke-[4] dark:stroke-custom-3 duration-500"
-            />
-          </div>
         </div>
       </Wrappper>
     </div>
