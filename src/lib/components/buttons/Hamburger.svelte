@@ -52,10 +52,10 @@
   </button>
 
   <!-- Menu -->
-  <div class="relative {open ? '' : 'hidden'} text-slate-800 z-50">
+  <div class="{open ? '' : 'hidden'} text-slate-800">
     <!-- Navlinks -->
     <div
-      class="absolute right-0 w-max p-0 flex flex-col overflow-hidden bg-slate-100 dark:bg-slate-700 border-4 border-slate-900 dark:border-white"
+      class="absolute left-1/2 -translate-x-1/2 top-full mt-3 z-50 w-max p-0 flex flex-col overflow-hidden bg-slate-100 dark:bg-slate-700 border-4 border-slate-900 dark:border-white"
     >
       {#each navLinks as link}
         <a

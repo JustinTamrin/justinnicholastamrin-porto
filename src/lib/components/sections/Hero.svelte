@@ -74,13 +74,13 @@
                     <span class="text-primary">~$</span>
                     <span class="text-white font-semibold">whoami</span>
                   </div>
-                  <div>back-end engineer · full-stack when needed</div>
+                  <div>full-stack dev · backend-minded</div>
                   <div>
                     <span class="text-primary">~$</span>
                     <span class="text-white font-semibold">cat about.txt</span>
                   </div>
-                  <div>3+ yrs shipping APIs, mobile and web apps.</div>
-                  <div>Off the clock: books, chess, mentoring devs.</div>
+                  <div>3 yrs building APIs, web apps &amp; scalable system architectures.</div>
+                  <div>Off the clock: crossFit, books and chess</div>
                   <div>
                     <span class="text-primary">~$</span>
                     <span class="cursor inline-block w-2.5 h-5 align-middle bg-primary" />

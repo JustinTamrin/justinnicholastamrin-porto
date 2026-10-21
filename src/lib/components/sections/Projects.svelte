@@ -9,9 +9,11 @@
   // Set `video` to a clip URL (e.g. /videos/project.mp4 in static/) to show it in the card.
   const projects: { name: string; description: string; tags: string[]; video?: string }[] = [
     {
-      name: 'Project One',
-      description: 'Short description of what this project does and who it is for.',
-      tags: ['nestjs', 'postgresql']
+      name: 'AmLife Retail',
+      description:
+        'Powers financial and operational insights across 200+ outlets, tracking customer referrals, staff performance, team sales, and commission analytics in one centralized platform.',
+      tags: ['Svelte5', 'postgresql', 'Bun', 'ElysiaJS'],
+      video: '/videos/project-1.mp4'
     },
     {
       name: 'Project Two',
@@ -36,42 +38,46 @@
         </p>
       </Saos>
 
-      <Saos animation={'scale-up-center 1s cubic-bezier(0.4, 0, 0.2, 1) both'} once>
-        <div class="grid gap-6 md:gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {#each projects as project}
+      <div class="flex flex-col gap-8 md:gap-10">
+        {#each projects as project}
+          <Saos animation={'scale-up-center 1s cubic-bezier(0.4, 0, 0.2, 1) both'} once>
             <!-- Shadow -->
             <div class="bg-slate-900 dark:bg-primary duration-200">
               <!-- Card -->
               <div
-                class="h-full -translate-x-1 -translate-y-1 hover:-translate-x-1.5 hover:-translate-y-1.5 border-4 border-slate-900 dark:border-primary bg-white dark:bg-slate-800 duration-200"
+                class="-translate-x-1 -translate-y-1 hover:-translate-x-1.5 hover:-translate-y-1.5 border-4 border-slate-900 dark:border-primary bg-white dark:bg-slate-800 flex flex-col md:flex-row duration-200"
               >
                 <!-- Media -->
                 <div
-                  class="aspect-video border-b-4 border-slate-900 dark:border-primary bg-custom-1 dark:bg-slate-700 flex items-center justify-center"
+                  class="md:w-[60%] border-b-4 md:border-b-0 md:border-r-4 border-slate-900 dark:border-primary"
                 >
-                  {#if project.video}
-                    <video
-                      src={project.video}
-                      class="w-full h-full object-cover"
-                      controls
-                      muted
-                      loop
-                      playsinline
-                    >
-                      <track kind="captions" />
-                    </video>
-                  {:else}
-                    <div class="flex items-center gap-3 text-text dark:text-slate-300">
-                      <Fa icon={faPlay} />
-                      <h4 class="dark:text-slate-300">Demo coming soon</h4>
-                    </div>
-                  {/if}
+                  <div
+                    class="aspect-video bg-custom-1 dark:bg-slate-700 flex items-center justify-center overflow-hidden"
+                  >
+                    {#if project.video}
+                      <video
+                        src={project.video}
+                        class="w-full h-full object-cover"
+                        autoplay
+                        muted
+                        loop
+                        playsinline
+                      >
+                        <track kind="captions" />
+                      </video>
+                    {:else}
+                      <div class="flex items-center gap-3 text-text dark:text-slate-300">
+                        <Fa icon={faPlay} />
+                        <h4 class="dark:text-slate-300">Demo coming soon</h4>
+                      </div>
+                    {/if}
+                  </div>
                 </div>
 
                 <!-- Text -->
-                <div class="p-4">
-                  <h3 class="mb-2 dark:text-white">{project.name}</h3>
-                  <p class="mb-4 dark:text-slate-300">{project.description}</p>
+                <div class="md:w-[40%] p-6 lg:p-8 flex flex-col justify-center">
+                  <h3 class="mb-3 lg:text-3xl dark:text-white">{project.name}</h3>
+                  <p class="mb-5 dark:text-slate-300">{project.description}</p>
                   <div class="flex flex-wrap gap-2">
                     {#each project.tags as tag}
                       <p
@@ -84,9 +90,9 @@
                 </div>
               </div>
             </div>
-          {/each}
-        </div>
-      </Saos>
+          </Saos>
+        {/each}
+      </div>
     </div>
   </Wrappper>
 </section>
