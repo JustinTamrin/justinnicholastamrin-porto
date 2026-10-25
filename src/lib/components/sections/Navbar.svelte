@@ -24,6 +24,10 @@
       const el = document.getElementById(link.link);
       if (el && el.getBoundingClientRect().top <= 160) current = link.link;
     }
+    // Last section is too short to pass the threshold, so mark it when scrolled to the bottom
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (atBottom) current = navLinks[navLinks.length - 1].link;
     active = current;
   }
 
