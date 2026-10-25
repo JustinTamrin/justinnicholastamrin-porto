@@ -19,13 +19,15 @@
       name: 'UES',
       description:
         'Same look as AmLife Retail, but an entirely separate system with its own deployment. This standalone platform runs 25+ wellness centres, handling everything from check-in to checkout, plus stock movements and customer management.',
-      tags: ['flutter', 'dart'],
+      tags: ['Svelte5', 'TypeScript', 'Prisma', 'Bun', 'PostgreSQL', 'ElysiaJS'],
       video: '/videos/project-2.mp4'
     },
     {
-      name: 'Project Three',
-      description: 'Short description of what this project does and who it is for.',
-      tags: ['svelte', 'typescript']
+      name: 'AmLife Retail Experience',
+      description:
+        'Try before you buy, by ear. A standalone tablet experience that lets retail customers explore our sound therapy right on the shop floor.',
+      tags: ['Svelte5', 'TypeScript', 'TailwindCSS'],
+      video: '/videos/project-3.mp4'
     }
   ];
 </script>
