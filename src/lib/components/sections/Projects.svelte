@@ -16,9 +16,11 @@
       video: '/videos/project-1.mp4'
     },
     {
-      name: 'Project Two',
-      description: 'Short description of what this project does and who it is for.',
-      tags: ['flutter', 'dart']
+      name: 'UES',
+      description:
+        'Same look as AmLife Retail, but an entirely separate system with its own deployment. This standalone platform runs 25+ wellness centres, handling everything from check-in to checkout, plus stock movements and customer management.',
+      tags: ['flutter', 'dart'],
+      video: '/videos/project-2.mp4'
     },
     {
       name: 'Project Three',
