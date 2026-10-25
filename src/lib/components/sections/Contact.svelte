@@ -1,174 +1,93 @@
 <script lang="ts">
-  import { submitContactRequest } from '$lib/api/contact';
-  import { emailLink } from '$lib/api/socials';
+  import { emailLink, linkedInLink, whatsappLink } from '$lib/api/socials';
 
-  import type { ButtonColorVariant } from '$lib/components/colors';
-  import { inputClass } from '$lib/components/form';
-
-  import Button from '$lib/components/buttons/Button.svelte';
+  import bg from '$lib/components/graphics/hero-bg.svg';
   import Wrappper from '$lib/components/widgets/Wrappper.svelte';
 
   import Email from '$lib/components/graphics/social/Email.svelte';
+  import LinkedIn from '$lib/components/graphics/social/Linkedin.svelte';
   import Whatsapp from '$lib/components/graphics/social/Whatsapp.svelte';
 
-  import { enableMessageForm } from '$lib/config';
-  import { faPaperPlane } from '@fortawesome/free-solid-svg-icons';
+  import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
   import Saos from 'saos';
   import Fa from 'svelte-fa';
 
-  // const whatsappButton: ButtonColorVariant = { key: 'whatsapp' };
-  const emailButton: ButtonColorVariant = { key: 'email' };
-  const primaryButton: ButtonColorVariant = { key: 'primary' };
-  const disabledButton: ButtonColorVariant = { key: 'disabled' };
-
-  let submisstionStatus: 'Initial' | 'Loading' | 'Success' | 'Failed' = 'Initial';
-  let buttonDisabled = false;
-
-  let data = { name: '', email: '', message: '' };
-
-  const handleSubmit = async () => {
-    if (!data.name || !data.email.includes('@') || !data.message) return;
-
-    submisstionStatus = 'Loading';
-    buttonDisabled = true;
-
-    try {
-      await submitContactRequest(data);
-
-      submisstionStatus = 'Success';
-      buttonDisabled = true;
-    } catch (error) {
-      submisstionStatus = 'Failed';
-      buttonDisabled = false;
+  const contacts = [
+    {
+      label: 'Email me',
+      href: emailLink,
+      icon: Email,
+      back: 'dark:bg-red-400',
+      front: 'bg-red-400 dark:border-red-400 dark:text-red-400'
+    },
+    {
+      label: 'LinkedIn',
+      href: linkedInLink,
+      icon: LinkedIn,
+      back: 'dark:bg-blue-400',
+      front: 'bg-blue-400 dark:border-blue-400 dark:text-blue-400'
+    },
+    {
+      label: 'WhatsApp me',
+      href: whatsappLink,
+      icon: Whatsapp,
+      back: 'dark:bg-primary',
+      front: 'bg-custom-1 dark:border-primary dark:text-primary'
     }
-  };
+  ];
 </script>
 
-<section>
+<section
+  id="contact"
+  class="bg-cover bg-no-repeat bg-center duration-500"
+  style="background-image: url({bg});"
+>
   <Wrappper>
-    <div class="w-full">
+    <div
+      class="w-full py-20 md:py-28 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center"
+    >
+      <!-- Headline -->
       <Saos animation={'scale-up-center 1s cubic-bezier(0.4, 0, 0.2, 1) both'} once>
-        <h1
-          class="text-center mx-auto my-10 md:my-12 lg:my-16 dark:text-white duration-500"
-          id="contact"
-        >
-          Contact
-        </h1>
+        <div>
+          <h4 class="dark:text-white duration-500">Got something in mind?</h4>
+          <h1 class="mt-2 mb-8 dark:text-white duration-500">
+            Let's build
+            <span class="block text-primary">something</span>
+          </h1>
+
+          <!-- Sticker -->
+          <div
+            class="inline-block -rotate-3 bg-primary border-2 border-slate-900 px-5 py-2 shadow-[4px_4px_0_0_#0f172a]"
+          >
+            <h4>Open to work</h4>
+          </div>
+        </div>
       </Saos>
 
-      <div class="flex flex-wrap sm:flex-nowrap justify-between gap-4 lg:gap-5 xl:gap-6">
-        <!-- Whatsapp Button  -->
-        <div class="w-full">
-          <a href="https://wa.me/+6282110059775">
-            <Saos animation={'scale-up-center 1s cubic-bezier(0.4, 0, 0.2, 1) both'} once>
-              <Button
-                noDarkVariant={false}
-                fullWidth={true}
-                variant={disabledButton}
-                centerText={true}
-              >
-                <div class="w-8 h-8" slot="icon">
-                  <Whatsapp />
-                </div>
-                <span>Whatsapp me</span>
-              </Button>
-            </Saos>
-          </a>
-        </div>
-        <!-- Email Button -->
-        <a href={emailLink} target="_blank" class="w-full">
+      <!-- Contact buttons -->
+      <div class="flex flex-col gap-6 md:gap-8">
+        {#each contacts as contact}
           <Saos animation={'scale-up-center 1s cubic-bezier(0.4, 0, 0.2, 1) both'} once>
-            <Button noDarkVariant={false} fullWidth={true} variant={emailButton}>
-              <div class="w-8 h-8" slot="icon">
-                <Email />
-              </div>
-              <span>Email me</span>
-            </Button>
-          </Saos>
-        </a>
-      </div>
-
-      <div class="my-16">
-        {#if enableMessageForm}
-          <div class="lg:flex lg:justify-between">
-            <div class="hidden lg:block my-auto pr-8 xl:pr-12">
-              <Saos animation={'scale-up-center 1s cubic-bezier(0.4, 0, 0.2, 1) both'} once>
-                <h1 class="dark:text-white duration-500">Message me!</h1>
-              </Saos>
-            </div>
-            <Saos
-              animation={'scale-up-center 1s cubic-bezier(0.4, 0, 0.2, 1) both'}
-              once
-              css_observer={'width: 100%;'}
+            <!-- Shadow -->
+            <a
+              href={contact.href}
+              target="_blank"
+              rel="noreferrer"
+              class="block bg-slate-900 {contact.back} duration-200"
             >
+              <!-- Button -->
               <div
-                class="w-full bg-custom-1 dark:bg-slate-700 border-4 border-slate-900 dark:border-white h-max px-8 py-4 md:px-12 md:py-6"
+                class="{contact.front} -translate-x-1 -translate-y-1 hover:-translate-x-1.5 hover:-translate-y-1.5 active:translate-x-0 active:translate-y-0 flex items-center gap-5 border-2 border-slate-900 text-text dark:bg-slate-900 px-6 py-5 duration-200"
               >
-                <!-- CONTACT FORM -->
-                <form method="dialog">
-                  <div class="flex flex-col mb-4">
-                    <label for="name"><h4 class="dark:text-white">Name</h4></label>
-                    <input
-                      bind:value={data.name}
-                      type="text"
-                      id="name"
-                      name="name"
-                      class={inputClass}
-                      required
-                    />
-
-                    <label for="email"><h4 class="dark:text-white">Email</h4></label>
-                    <input
-                      bind:value={data.email}
-                      type="email"
-                      id="email"
-                      name="email"
-                      class={inputClass}
-                      required
-                    />
-
-                    <label for="message"><h4 class="dark:text-white">Message</h4></label>
-                    <textarea
-                      bind:value={data.message}
-                      id="message"
-                      name="message"
-                      class={inputClass}
-                      required
-                    />
-                  </div>
-                  <div class="ml-1">
-                    <button
-                      type="submit"
-                      class="block w-full"
-                      on:click={buttonDisabled ? () => 0 : handleSubmit}
-                    >
-                      <Button
-                        noDarkVariant={false}
-                        fullWidth={true}
-                        variant={buttonDisabled ? disabledButton : primaryButton}
-                        disabled={buttonDisabled}
-                      >
-                        <Fa icon={faPaperPlane} slot="icon" />
-                        <h4
-                          class="{submisstionStatus === 'Failed'
-                            ? 'text-red-500'
-                            : 'text-inherit'} "
-                        >
-                          {submisstionStatus === 'Initial'
-                            ? 'Send'
-                            : submisstionStatus === 'Failed'
-                            ? 'Failed, try again'
-                            : submisstionStatus}
-                        </h4>
-                      </Button>
-                    </button>
-                  </div>
-                </form>
-                <!-- CONTACT FROM END -->
+                <div class="w-8 h-8 flex-shrink-0">
+                  <svelte:component this={contact.icon} />
+                </div>
+                <span class="flex-1 text-lg md:text-xl font-semibold">{contact.label}</span>
+                <Fa icon={faArrowRight} />
               </div>
-            </Saos>
-          </div>
-        {/if}
+            </a>
+          </Saos>
+        {/each}
       </div>
     </div>
   </Wrappper>

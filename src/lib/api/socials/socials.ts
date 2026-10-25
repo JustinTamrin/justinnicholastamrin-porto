@@ -4,8 +4,8 @@ import Instagram from '$lib/components/graphics/social/Instagram.svelte';
 import LinkedIn from '$lib/components/graphics/social/Linkedin.svelte';
 
 export const githubLink = 'https://github.com/ikhsan3adi/';
-export const linkedInLink = 'https://www.linkedin.com/in/ikhsan-satriadi/';
-export const whatsappLink = 'https://wa.me/62895338593923';
+export const linkedInLink = 'https://www.linkedin.com/in/justin-nicholas-tamrin-562b5b297/';
+export const whatsappLink = 'https://wa.me/6282110059775';
 export const emailLink = 'mailto:justintamrin888@gmail.com';
 
 export const socials = [
