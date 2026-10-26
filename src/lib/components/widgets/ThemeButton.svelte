@@ -52,7 +52,7 @@
 
 {#if iconOnly}
   <button
-    class="text-text dark:text-white text-lg flex items-center duration-200"
+    class="text-text dark:text-white text-lg flex items-center p-2 rounded-full border-2 border-transparent hover:bg-primary/20 duration-200"
     on:click={toggle}
     aria-label="Toggle dark mode"
   >
