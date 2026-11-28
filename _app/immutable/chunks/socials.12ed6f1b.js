@@ -1,0 +1,1 @@
+import"./index.8839b465.js";const t="https://github.com/ikhsan3adi/",n="https://www.linkedin.com/in/justin-nicholas-tamrin-562b5b297/",s="https://wa.me/6282110059775",a="mailto:justintamrin888@gmail.com";export{a as e,t as g,n as l,s as w};
