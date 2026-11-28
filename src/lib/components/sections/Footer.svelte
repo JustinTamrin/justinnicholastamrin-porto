@@ -30,25 +30,10 @@
         <p class="text-slate-200 text-center text-sm">
           &copy; {new Date().getFullYear()}, made with ❤️ by
           <a
-            href={noNavLinks ? '/' : '#social'}
+            href={noNavLinks ? '/' : '#contact'}
             target="_blank"
             class="text-primary hover:underline active:text-custom-3">Justin Nicholas Tamrin</a
-          >, using
-          <a
-            href="https://svelte.dev"
-            target="_blank"
-            class="text-orange-500 hover:underline active:text-white"
           >
-            SvelteKit
-          </a>
-          and
-          <a
-            href="https://tailwindcss.com"
-            target="_blank"
-            class="text-cyan-500 hover:underline active:text-white"
-          >
-            Tailwind CSS
-          </a>
         </p>
       </div>
     </Wrappper>

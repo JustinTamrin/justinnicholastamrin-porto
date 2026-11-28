@@ -1,114 +1,90 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { hamburgerMenuExpanded } from '$lib/config';
+  import { navLinks } from '$lib/components/navigation';
 
-  import Wrappper from '$lib/components/widgets/Wrappper.svelte';
   import ThemeButton from '$lib/components/widgets/ThemeButton.svelte';
   import Hamburger from '$lib/components/buttons/Hamburger.svelte';
 
-  let navbar: HTMLElement;
-
   let scrollY = 0;
-  let prevScrollpos = scrollY;
-  let prevScrollpos2 = scrollY;
+  let prevScrollpos = 0;
+  let active = navLinks[0].link;
 
-  let isBgTransparent = true;
-  let backgroundClasses = 'bg-opacity-0 border-opacity-0';
+  onMount(() => updateActive());
 
-  onMount(() => {
-    changeColors();
+  function onScroll() {
     autoHideMenu();
-    window.onscroll = async () => {
-      autoHideMenu();
-      autoHideNavbar();
-      changeColors();
-    };
-  });
-
-  function autoHideNavbar() {
-    let currentScrollPos = scrollY;
-    if (prevScrollpos > currentScrollPos) {
-      navbar.style.top = '0';
-    } else {
-      navbar.style.top = '-68px';
-    }
-    prevScrollpos = currentScrollPos;
+    updateActive();
   }
 
-  function changeColors() {
-    if (scrollY < 300) {
-      isBgTransparent = true;
-      backgroundClasses = 'bg-opacity-0 border-opacity-0';
-    } else if (scrollY < 400) {
-      isBgTransparent = true;
-      backgroundClasses = 'bg-opacity-20 border-opacity-0';
-    } else if (scrollY < 600) {
-      isBgTransparent = true;
-      backgroundClasses = 'bg-opacity-50 border-opacity-0';
-    } else if (scrollY < 800) {
-      isBgTransparent = true;
-      backgroundClasses = 'bg-opacity-60 border-opacity-0';
-    } else {
-      isBgTransparent = false;
-      backgroundClasses = 'bg-opacity-100 border-opacity-100';
+  // Highlight the link whose section is currently in view
+  function updateActive() {
+    let current = navLinks[0].link;
+    for (const link of navLinks) {
+      const el = document.getElementById(link.link);
+      if (el && el.getBoundingClientRect().top <= 160) current = link.link;
     }
+    // Last section is too short to pass the threshold, so mark it when scrolled to the bottom
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (atBottom) current = navLinks[navLinks.length - 1].link;
+    active = current;
   }
 
   function autoHideMenu() {
-    let currentScrollPos = scrollY;
-    if (currentScrollPos > prevScrollpos2 + 250 || currentScrollPos < prevScrollpos2 - 250) {
+    if (scrollY > prevScrollpos + 250 || scrollY < prevScrollpos - 250) {
       hamburgerMenuExpanded.set(false);
-      prevScrollpos2 = currentScrollPos;
+      prevScrollpos = scrollY;
     }
   }
 </script>
 
-<svelte:window bind:scrollY />
+<svelte:window bind:scrollY on:scroll={onScroll} />
 
-<section
-  bind:this={navbar}
-  class="fixed top-0 left-0 right-0 bg-primary border-b-4 border-slate-900 z-40 duration-300 {backgroundClasses}"
->
-  <Wrappper>
-    <div class="my-auto h-14 md:h-16 flex justify-between w-full">
-      <!-- Logo -->
-      <div class="my-auto">
-        <div class="mt-2 dark:mt-0 relative">
-          <a href="/">
-            <h3
-              class="text-primary {isBgTransparent
-                ? 'dark:text-white'
-                : 'dark:text-text'} whitespace-nowrap font-mechsuit text-sm md:text-lg z-0 transition-colors duration-500"
-            >
-              Justin Nicholas Tamrin
-            </h3>
+<nav class="fixed top-4 left-1/2 -translate-x-1/2 z-40 w-max max-w-[calc(100%-1rem)]">
+  <div
+    class="flex items-center gap-1 sm:gap-2 px-3 sm:px-5 py-2 rounded-full border-[3px] border-slate-900 dark:border-primary bg-white dark:bg-slate-800 shadow-[4px_4px_0_0_#0f172a] dark:shadow-[4px_4px_0_0_#22ddcd] duration-300"
+  >
+    <!-- Monogram -->
+    <a
+      href="/"
+      class="relative font-jetbrains font-bold text-xl text-text dark:text-white mr-2 sm:mr-4"
+      aria-label="Home"
+    >
+      <span class="absolute left-0.5 top-0.5 text-primary select-none" aria-hidden="true">JNT</span>
+      <span class="relative">JNT</span>
+    </a>
 
-            <h3
-              class="font-mechsuit whitespace-nowrap dark:hidden text-sm md:text-lg absolute -top-1 right-1 transition-colors duration-500"
-            >
-              Justin Nicholas Tamrin
-            </h3>
-          </a>
-        </div>
-      </div>
-
-      <div
-        class="hidden w-full pr-12 xl:pr-16 pl-16 xl:pl-24 lg:flex justify-evenly flex-wrap items-center text-text
-				{isBgTransparent ? 'dark:text-white' : 'dark:text-text'}"
-      />
-
-      <!-- Hamburger menu -->
-      <Hamburger {isBgTransparent} />
-
-      <!-- Dark mode toggle -->
-      <div
-        class="lg:flex max-md:hidden my-auto {isBgTransparent
-          ? 'dark:text-white'
-          : 'dark:text-text'}"
-      >
-        <div class="mr-4 max-md:hidden lg:flex">Mode</div>
-        <ThemeButton {isBgTransparent} />
-      </div>
+    <!-- Links (desktop) -->
+    <div class="hidden lg:flex items-center gap-1">
+      {#each navLinks as link}
+        <a
+          href="#{link.link}"
+          class="px-5 py-1.5 rounded-full border-2 font-semibold text-text dark:text-white duration-200 {active ===
+          link.link
+            ? 'bg-primary/70 dark:bg-primary dark:text-text border-slate-900'
+            : 'border-transparent hover:bg-primary/20'}"
+        >
+          {link.text}
+        </a>
+      {/each}
     </div>
-  </Wrappper>
-</section>
+
+    <!-- Divider -->
+    <span class="hidden lg:block w-0.5 h-6 mx-2 bg-slate-900 dark:bg-white" />
+
+    <!-- Availability -->
+    <span class="flex items-center gap-2 px-2 text-text dark:text-white font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-green-500" />
+      <span class="hidden sm:inline">Available</span>
+    </span>
+
+    <!-- Dark mode toggle -->
+    <div class="px-2 flex items-center">
+      <ThemeButton iconOnly />
+    </div>
+
+    <!-- Hamburger menu (mobile) -->
+    <Hamburger />
+  </div>
+</nav>
