@@ -37,9 +37,7 @@
     <div class="w-full pb-20">
       <Saos animation={'scale-up-center 1s cubic-bezier(0.4, 0, 0.2, 1) both'} once>
         <h1 class="my-4 md:my-6 lg:my-8 dark:text-white duration-500" id="projects">Projects</h1>
-        <p class="mb-8 dark:text-slate-300">
-          A few things I have shipped. Short demo clips are on the way.
-        </p>
+        <p class="mb-8 dark:text-slate-300">A few things I have shipped.</p>
       </Saos>
 
       <div class="flex flex-col gap-8 md:gap-10">

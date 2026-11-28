@@ -23,7 +23,7 @@
         'Moved 80% of legacy workflows onto a modern system',
         'Bringing IoT and AI into our products with the PM team'
       ],
-      tags: ['TypeScript', 'Svelte5', 'React', 'Bun', 'PostgreSQL', 'Prisma'],
+      tags: ['TypeScript', 'Svelte5', 'ElysiaJs', 'Bun', 'PostgreSQL', 'Prisma'],
       marker: 'bg-primary'
     },
     {
